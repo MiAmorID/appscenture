@@ -2,9 +2,9 @@ const CONFIG = {
   // profile setting (required)
   profile: {
     name: "miamorid",
-    image: "/avatar.svg", // If you want to create your own notion avatar, check out https://notion-avatar.vercel.app
-    role: "frontend developer",
-    bio: "I develop everything using node.",
+    image: "/public/logo/avatar.png", // If you want to create your own notion avatar, check out https://notion-avatar.vercel.app
+    role: "Welcome to MiAmorID",
+    bio: "MiAmor is a digital brand service. We turn your ideas into reality with years of professional skill. Our philsophy is future work & passion.",
     email: "info@miamor.id",
     linkedin: "miamorid",
     github: "miamorid",
