@@ -3,7 +3,6 @@ import Link from "next/link"
 
 const NavBar: React.FC = () => {
   const links = [{ id: 1, name: "About", to: "/about" }]
-  const links = [{ id: 2, name: "Login", to: "https://google.com" }]
   return (
     <StyledWrapper className="">
       <ul>
