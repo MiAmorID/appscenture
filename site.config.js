@@ -1,30 +1,30 @@
 const CONFIG = {
   // profile setting (required)
   profile: {
-    name: "miamorid",
+       name: "Appscenture",
     image: "/logo/avatar.png", // If you want to create your own notion avatar, check out https://notion-avatar.vercel.app
-    role: "Welcome to MiAmorID",
-    bio: "MiAmor is a digital brand service. We turn your ideas into reality with years of professional skill. Our philsophy is future work & passion.",
-    email: "info@miamor.id",
-    linkedin: "miamorid",
-    github: "miamorid",
-    instagram: "miamorid",
+       role: "Welcome to Appscenture",
+       bio: "Appscenture is a digital brand service. We turn your ideas into reality with years of professional skill. Our philosophy is future work & passion.",
+     email: "info@appscenture.com",
+       linkedin: "appscenture",
+       github: "appscenture",
+       instagram: "appscenture",
   },
   projects: [
-    {
-      name: `MiAmorID`,
-      href: "https://github.com/MiAmorID/miamoridofficial",
-    },
+      {
+        name: `Appscenture`,
+        href: "https://github.com/Appscenture/appscenture",
+      },
   ],
   // blog setting (required)
-  blog: {
-    title: "MiAmorID",
-    description: "Welcome to MiAmorID",
-    scheme: "light", // 'light' | 'dark' | 'system'
-  },
+    blog: {
+      title: "Appscenture",
+      description: "Welcome to Appscenture",
+      scheme: "light", // 'light' | 'dark' | 'system'
+    },
 
   // CONFIG configration (required)
-  link: "miamorid.vercel.app",
+    link: "appscenture.com",
   since: 2024, // If leave this empty, current year will be used.
   lang: "en-US", // ['en-US', 'zh-CN', 'zh-HK', 'zh-TW', 'ja-JP', 'es-ES', 'ko-KR']
   ogImageGenerateURL: "https://og-image-korean.vercel.app", // The link to generate OG image, don't end with a slash
