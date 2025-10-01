@@ -5,22 +5,53 @@ import styled from "@emotion/styled"
 import { Emoji } from "src/components/Emoji"
 
 const ServiceCard: React.FC = () => {
-  // WhatsApp order form link
-  const whatsappLink = "https://wa.me/?text=I%20would%20like%20to%20order%20a%20service%20from%20Appscenture"
+  // WhatsApp inquiry form
+  const [name, setName] = React.useState("");
+  const [email, setEmail] = React.useState("");
+  const [inquiry, setInquiry] = React.useState("");
+  const phone = "081285171313";
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const message = `Name: ${name}%0AEmail: ${email}%0AInquiry: ${inquiry}`;
+    window.open(`https://wa.me/${phone}?text=${message}`, "_blank");
+  };
+
   return (
     <>
       <StyledTitle>
-        <Emoji>🌟</Emoji> Service
+        <Emoji>🌟</Emoji> Service Inquiry
       </StyledTitle>
       <StyledWrapper>
-        <a
-          href={whatsappLink}
-          rel="noreferrer"
-          target="_blank"
-        >
-          <AiFillCodeSandboxCircle className="icon" />
-          <div className="name">Order Form (Send to Whatsapp)</div>
-        </a>
+        <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: "0.5rem", maxWidth: 400 }}>
+          <input
+            type="text"
+            placeholder="Name: (Full Name)"
+            value={name}
+            onChange={e => setName(e.target.value)}
+            required
+            style={{ padding: "0.5rem" }}
+          />
+          <input
+            type="email"
+            placeholder="Email: (Email Address)"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            required
+            style={{ padding: "0.5rem" }}
+          />
+          <input
+            type="text"
+            placeholder="Inquiry: (IT Services, Cloud, ERP)"
+            value={inquiry}
+            onChange={e => setInquiry(e.target.value)}
+            required
+            style={{ padding: "0.5rem" }}
+          />
+          <button type="submit" style={{ padding: "0.5rem", background: "#25D366", color: "white", border: "none", borderRadius: 4 }}>
+            Submit & Send to WhatsApp
+          </button>
+        </form>
       </StyledWrapper>
     </>
   )
