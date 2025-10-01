@@ -5,24 +5,22 @@ import styled from "@emotion/styled"
 import { Emoji } from "src/components/Emoji"
 
 const ServiceCard: React.FC = () => {
-  if (!CONFIG.projects) return null
+  // WhatsApp order form link
+  const whatsappLink = "https://wa.me/?text=I%20would%20like%20to%20order%20a%20service%20from%20Appscenture"
   return (
     <>
       <StyledTitle>
         <Emoji>🌟</Emoji> Service
       </StyledTitle>
       <StyledWrapper>
-        {CONFIG.projects.map((project, idx) => (
-          <a
-            key={idx}
-            href={`${project.href}`}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <AiFillCodeSandboxCircle className="icon" />
-            <div className="name">{project.name}</div>
-          </a>
-        ))}
+        <a
+          href={whatsappLink}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <AiFillCodeSandboxCircle className="icon" />
+          <div className="name">Order Form (Send to Whatsapp)</div>
+        </a>
       </StyledWrapper>
     </>
   )
