@@ -1,6 +1,8 @@
 import { CONFIG } from "site.config"
 import React from "react"
 import styled from "@emotion/styled"
+import ServiceCard from "./ServiceCard"
+import ContactCard from "./ContactCard"
 
 const d = new Date()
 const y = d.getFullYear()
@@ -12,7 +14,13 @@ type Props = {
 
 const Footer: React.FC<Props> = ({ className }) => {
   // Only show ServiceCard and ContactCard on mobile
-  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+  const [isMobile, setIsMobile] = React.useState(false);
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 1024);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
   // Get Asia/Jakarta date/time
   const [dateTime, setDateTime] = React.useState("");
   React.useEffect(() => {
@@ -31,12 +39,10 @@ const Footer: React.FC<Props> = ({ className }) => {
       {isMobile && (
         <>
           <div style={{ marginTop: "1.5rem" }}>
-            {/* Service Inquiry Form */}
-            {require("./ServiceCard").default()}
+            <ServiceCard />
           </div>
           <div style={{ marginTop: "1.5rem" }}>
-            {/* Contact Section */}
-            {require("./ContactCard").default()}
+            <ContactCard />
           </div>
         </>
       )}
