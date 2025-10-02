@@ -18,6 +18,16 @@ class MyDocument extends Document {
             title="RSS 2.0"
             href="/feed"
           ></link>
+          {/* Preload Pretendard font files for faster rendering */}
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-Thin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-ExtraLight.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-Light.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-Regular.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-Medium.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-SemiBold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-Bold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-ExtraBold.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+          <link rel="preload" href="/assets/fonts/pretendard/Pretendard-Black.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
           {/* google search console */}
           {CONFIG.googleSearchConsole.enable === true && (
             <>
