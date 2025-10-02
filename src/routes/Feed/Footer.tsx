@@ -13,15 +13,28 @@ type Props = {
 const Footer: React.FC<Props> = ({ className }) => {
   // Only show ServiceCard and ContactCard on mobile
   const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
+  // Get Asia/Jakarta date/time
+  const [dateTime, setDateTime] = React.useState("");
+  React.useEffect(() => {
+    const updateTime = () => {
+      const now = new Date();
+      const jakartaTime = now.toLocaleString("en-US", { timeZone: "Asia/Jakarta" });
+      setDateTime(jakartaTime);
+    };
+    updateTime();
+    const interval = setInterval(updateTime, 1000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <StyledWrapper className={className}>
-      <a
-        href={`https://github.com/${CONFIG.profile.github}`}
-        target="_blank"
-        rel="noreferrer"
-      >
-        © {CONFIG.profile.name} {from === y || !from ? y : `${from} - ${y}`}
-      </a>
+      <div style={{ width: "100%", textAlign: "center", position: "fixed", left: 0, bottom: 0, background: "#fff", zIndex: 999, padding: "1rem 0", boxShadow: "0 -2px 8px rgba(0,0,0,0.05)" }}>
+        <span style={{ fontWeight: 600, fontSize: "1rem" }}>
+          © Appscenture 2024 - 2025
+          <span className="heart" style={{ display: "inline-block", marginLeft: 8, verticalAlign: "middle", animation: "beat 1s infinite" }}>❤️</span>
+        </span>
+        <div style={{ fontSize: "0.875rem", color: "#888", marginTop: 4 }}>{dateTime} (Asia/Jakarta)</div>
+      </div>
       {isMobile && (
         <>
           <div style={{ marginTop: "1.5rem" }}>
@@ -34,6 +47,12 @@ const Footer: React.FC<Props> = ({ className }) => {
           </div>
         </>
       )}
+      <style>{`
+        @keyframes beat {
+          0%, 100% { transform: scale(1); }
+          50% { transform: scale(1.3); }
+        }
+      `}</style>
     </StyledWrapper>
   )
 }
