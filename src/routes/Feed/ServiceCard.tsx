@@ -20,6 +20,15 @@ const ServiceCard: React.FC = () => {
   return (
     <>
       <StyledTitle>
+        <span style={{
+          fontSize: "1.5rem",
+          fontWeight: 700,
+          letterSpacing: "0.02em",
+          textTransform: "uppercase",
+          color: "#222",
+          marginBottom: "0.5rem",
+          display: "block"
+        }}>services</span>
         <Emoji>🌟</Emoji> Service Inquiry
       </StyledTitle>
       <StyledWrapper>

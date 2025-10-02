@@ -40,7 +40,7 @@ const Footer: React.FC<Props> = ({ className }) => {
           </div>
         </>
       )}
-      <div style={{ width: "100%", textAlign: "center", marginTop: "2rem", padding: "1rem 0" }}>
+  <div style={{ width: "100%", textAlign: "center", marginTop: "0.5rem", padding: "0.5rem 0 0 0" }}>
         <span style={{ fontWeight: 600, fontSize: "1rem" }}>
           © Appscenture 2024 - 2025
           <span className="heart" style={{ display: "inline-block", marginLeft: 8, verticalAlign: "middle", animation: "beat 1s infinite" }}>❤️</span>
