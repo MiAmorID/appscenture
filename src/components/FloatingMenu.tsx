@@ -6,17 +6,17 @@ const menuItems = [
   {
     label: "About",
     icon: <AiOutlineUser size={20} />,
-    href: "https://www.notion.so/miamorid/3ad003bd8a864e7f88fd610bac4aa55c?v=32d1a3736e314d8e90df6adfcf0e045b&p=280c26f7ed0580809bbae0f8a016a501&pm=s"
+    href: "/about"
   },
   {
     label: "Projects",
     icon: <AiOutlineProject size={20} />,
-    href: "https://www.notion.so/miamorid/3ad003bd8a864e7f88fd610bac4aa55c?v=32d1a3736e314d8e90df6adfcf0e045b"
+    href: "/projects"
   },
   {
     label: "Contact",
     icon: <AiOutlineMail size={20} />,
-    href: "https://miamorid.notion.site/Contacts-280c26f7ed058058b8d5fc0d55cbef2f?pvs=74"
+    href: "/contact"
   }
 ]
 
