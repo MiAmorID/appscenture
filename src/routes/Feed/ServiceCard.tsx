@@ -9,7 +9,7 @@ const ServiceCard: React.FC = () => {
   const [name, setName] = React.useState("");
   const [email, setEmail] = React.useState("");
   const [inquiry, setInquiry] = React.useState("");
-  const phone = "081285171313";
+  const phone = "+6281285171313";
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
