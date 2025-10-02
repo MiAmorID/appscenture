@@ -49,8 +49,11 @@ const Feed: React.FC<Props> = () => {
         }}
       >
         <ProfileCard />
-        <ServiceCard />
-        <ContactCard />
+        {/* Only show ServiceCard and ContactCard on desktop */}
+        <div className="desktop-only">
+          <ServiceCard />
+          <ContactCard />
+        </div>
         <div className="footer">
           <Footer />
         </div>

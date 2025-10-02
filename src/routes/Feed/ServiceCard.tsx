@@ -48,7 +48,23 @@ const ServiceCard: React.FC = () => {
             required
             style={{ padding: "0.5rem" }}
           />
-          <button type="submit" style={{ padding: "0.5rem", background: "#25D366", color: "white", border: "none", borderRadius: 4 }}>
+          <button
+            type="submit"
+            style={{
+              padding: "0.75rem 2rem",
+              background: "#25D366",
+              color: "white",
+              border: "none",
+              borderRadius: "999px",
+              fontWeight: 600,
+              fontSize: "1rem",
+              textAlign: "center",
+              display: "block",
+              margin: "0.5rem auto 0 auto",
+              boxShadow: "0 2px 8px rgba(37,211,102,0.15)",
+              cursor: "pointer"
+            }}
+          >
             Submit
           </button>
         </form>
