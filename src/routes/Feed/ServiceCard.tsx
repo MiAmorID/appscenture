@@ -49,7 +49,7 @@ const ServiceCard: React.FC = () => {
             style={{ padding: "0.5rem" }}
           />
           <button type="submit" style={{ padding: "0.5rem", background: "#25D366", color: "white", border: "none", borderRadius: 4 }}>
-            Submit & Send to WhatsApp
+            Submit
           </button>
         </form>
       </StyledWrapper>

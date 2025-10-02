@@ -11,6 +11,8 @@ type Props = {
 }
 
 const Footer: React.FC<Props> = ({ className }) => {
+  // Only show ServiceCard and ContactCard on mobile
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 1024;
   return (
     <StyledWrapper className={className}>
       <a
@@ -20,6 +22,18 @@ const Footer: React.FC<Props> = ({ className }) => {
       >
         © {CONFIG.profile.name} {from === y || !from ? y : `${from} - ${y}`}
       </a>
+      {isMobile && (
+        <>
+          <div style={{ marginTop: "1.5rem" }}>
+            {/* Service Inquiry Form */}
+            {require("./ServiceCard").default()}
+          </div>
+          <div style={{ marginTop: "1.5rem" }}>
+            {/* Contact Section */}
+            {require("./ContactCard").default()}
+          </div>
+        </>
+      )}
     </StyledWrapper>
   )
 }
