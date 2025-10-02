@@ -5,17 +5,17 @@ import { AiOutlineUser, AiOutlineProject, AiOutlineMail } from "react-icons/ai"
 const menuItems = [
   {
     label: "About",
-    icon: <AiOutlineUser size={22} />,
-    href: "/about"
-  },
-  {
-    label: "Projects",
-    icon: <AiOutlineProject size={22} />,
+    icon: <AiOutlineUser size={20} />,
     href: "https://www.notion.so/miamorid/3ad003bd8a864e7f88fd610bac4aa55c?v=32d1a3736e314d8e90df6adfcf0e045b&p=280c26f7ed0580809bbae0f8a016a501&pm=s"
   },
   {
+    label: "Projects",
+    icon: <AiOutlineProject size={20} />,
+    href: "https://www.notion.so/miamorid/3ad003bd8a864e7f88fd610bac4aa55c?v=32d1a3736e314d8e90df6adfcf0e045b"
+  },
+  {
     label: "Contact",
-    icon: <AiOutlineMail size={22} />,
+    icon: <AiOutlineMail size={20} />,
     href: "https://miamorid.notion.site/Contacts-280c26f7ed058058b8d5fc0d55cbef2f?pvs=74"
   }
 ]
@@ -36,16 +36,17 @@ const FloatingMenu: React.FC = () => {
 export default FloatingMenu
 
 const MenuWrapper = styled.div`
-  position: fixed;
-  left: 50%;
-  bottom: 1.5rem;
-  transform: translateX(-50%);
+  position: static;
+  margin: 1.5rem auto 0 auto;
   display: flex;
-  gap: 1.5rem;
+  gap: 0.75rem;
   background: ${({ theme }) => theme.scheme === "dark" ? theme.colors.gray4 : "#fff"};
   border-radius: 999px;
   box-shadow: 0 2px 16px rgba(0,0,0,0.10);
-  padding: 0.5rem 2rem;
+  padding: 0.25rem 1rem;
+  width: fit-content;
+  min-width: 220px;
+  max-width: 90vw;
   z-index: 1000;
   align-items: center;
   @media (min-width: 1024px) {
