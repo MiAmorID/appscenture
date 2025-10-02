@@ -36,19 +36,21 @@ const FloatingMenu: React.FC = () => {
 export default FloatingMenu
 
 const MenuWrapper = styled.div`
-  position: static;
-  margin: 1.5rem auto 0 auto;
+  position: fixed;
+  left: 50%;
+  bottom: 0.5rem;
+  transform: translateX(-50%);
   display: flex;
-  gap: 0.75rem;
+  gap: 0.5rem;
   background: ${({ theme }) => theme.scheme === "dark" ? theme.colors.gray4 : "#fff"};
   border-radius: 999px;
   box-shadow: 0 2px 16px rgba(0,0,0,0.10);
-  padding: 0.25rem 1rem;
+  padding: 0.15rem 0.5rem;
   width: fit-content;
-  min-width: 220px;
-  max-width: 90vw;
+  min-width: 180px;
+  max-width: 95vw;
   z-index: 1000;
-  align-items: center;
+  align-items: flex-end;
   @media (min-width: 1024px) {
     display: none;
   }
@@ -56,17 +58,24 @@ const MenuWrapper = styled.div`
 
 const MenuItem = styled.a`
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
+  justify-content: center;
+  gap: 0.1rem;
   color: ${({ theme }) => theme.scheme === "dark" ? theme.colors.gray12 : theme.colors.gray10};
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 500;
+  font-size: 0.75rem;
   text-decoration: none;
-  padding: 0.5rem 1rem;
+  padding: 0.25rem 0.5rem;
   border-radius: 999px;
   transition: background 0.2s, color 0.2s;
+  min-width: 48px;
   &:hover {
     background: ${({ theme }) => theme.scheme === "dark" ? theme.colors.gray5 : theme.colors.gray4};
     color: ${({ theme }) => theme.scheme === "dark" ? theme.colors.gray12 : theme.colors.gray10};
+  }
+  svg {
+    font-size: 1.1rem;
+    margin-bottom: 2px;
   }
 `
