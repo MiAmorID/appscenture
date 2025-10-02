@@ -87,13 +87,13 @@ const StyledWrapper = styled.div`
       transition: background 0.2s;
       margin: 0;
       :hover {
-        background-color: ${({ theme }) => theme.colors.gray4};
+        background-color: ${({ theme }) => theme.scheme === "light" ? theme.colors.gray4 : theme.colors.gray5};
       }
       &[data-active="true"] {
         color: ${({ theme }) => theme.colors.gray12};
         background-color: ${({ theme }) => theme.colors.gray4};
         :hover {
-          background-color: ${({ theme }) => theme.colors.gray4};
+          background-color: ${({ theme }) => theme.scheme === "light" ? theme.colors.gray4 : theme.colors.gray5};
         }
       }
     }
