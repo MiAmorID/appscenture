@@ -1,0 +1,32 @@
+name: Scheduled Revalidate
+
+on:
+  schedule:
+    - cron: '*/15 * * * *' # every 15 minutes
+  workflow_dispatch: {}
+
+jobs:
+  revalidate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call revalidate webhook (all posts)
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+          REVALIDATE_TOKEN: ${{ secrets.REVALIDATE_TOKEN }}
+        run: |
+          if [ -z "$SITE_URL" ] || [ -z "$REVALIDATE_TOKEN" ]; then
+            echo "Missing SITE_URL or REVALIDATE_TOKEN secret" >&2
+            exit 1
+          fi
+
+          echo "Calling revalidate webhook..."
+          RESPONSE=$(curl -s -X POST "$SITE_URL/api/revalidate-webhook?secret=$REVALIDATE_TOKEN" \
+            -H "Content-Type: application/json" \
+            -d '{"all":true}')
+          echo "Response: $RESPONSE"
+          if echo "$RESPONSE" | grep -q 'revalidated'; then
+            echo "Revalidation triggered"
+          else
+            echo "Revalidation may have failed" >&2
+            exit 1
+          fi
