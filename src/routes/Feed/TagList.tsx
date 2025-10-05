@@ -35,7 +35,7 @@ const TagList: React.FC<Props> = () => {
   return (
     <StyledWrapper>
       <div className="top">
-        <Emoji>💻</Emoji> Services
+        <Emoji>🗂️</Emoji> Services
       </div>
       <div className="list">
         {Object.keys(data).map((key) => (
