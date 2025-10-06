@@ -22,6 +22,136 @@ const DiscordWidget: React.FC = () => {
 
   return (
     <>
+      <style>{`
+        .discord-float {
+          position: fixed;
+          bottom: 18px;
+          right: 18px;
+          background: linear-gradient(135deg, #5865f2, #4752c4);
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          box-shadow: 0 2px 8px rgba(88, 101, 242, 0.5);
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          cursor: pointer;
+          z-index: 1000;
+          animation: pulse 2.8s infinite;
+          transition: all 0.25s ease;
+        }
+        .discord-float:hover {
+          transform: scale(1.2);
+        }
+        .discord-float svg {
+          width: 18px;
+          height: 18px;
+          fill: white;
+        }
+        @keyframes pulse {
+          0%, 100% { box-shadow: 0 0 0 0 rgba(88, 101, 242, 0.4); }
+          50% { box-shadow: 0 0 0 8px rgba(88, 101, 242, 0); }
+        }
+        .discord-popup {
+          position: fixed;
+          bottom: 56px;
+          right: 14px;
+          width: 260px;
+          background: rgba(30, 41, 59, 0.92);
+          backdrop-filter: blur(10px);
+          border-radius: 12px;
+          box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+          color: white;
+          overflow: hidden;
+          transform: translateY(10px);
+          opacity: 0;
+          pointer-events: none;
+          transition: all 0.3s ease;
+          z-index: 999;
+        }
+        .discord-popup.active {
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: all;
+        }
+        .discord-popup-header {
+          display: flex;
+          align-items: center;
+          padding: 8px;
+          border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .discord-popup-header .icon {
+          width: 26px;
+          height: 26px;
+          border-radius: 6px;
+          background: #5865f2;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-right: 8px;
+        }
+        .discord-popup-header svg {
+          width: 14px;
+          height: 14px;
+          fill: white;
+        }
+        .discord-popup-header h3 {
+          margin: 0;
+          font-size: 13px;
+        }
+        .discord-popup-body {
+          padding: 10px;
+          text-align: center;
+        }
+        .discord-popup-body p {
+          font-size: 12px;
+          color: #cbd5e1;
+          margin-bottom: 6px;
+        }
+        .discord-popup-body .avatars {
+          display: flex;
+          justify-content: center;
+          margin: 8px 0;
+        }
+        .discord-popup-body .avatars img {
+          width: 22px;
+          height: 22px;
+          border-radius: 50%;
+          border: 1px solid #1e293b;
+          margin-right: -6px;
+        }
+        .discord-popup-body a.join-btn {
+          display: inline-block;
+          background: linear-gradient(135deg, #5865f2, #4752c4);
+          padding: 6px 14px;
+          border-radius: 8px;
+          color: white;
+          text-decoration: none;
+          font-weight: 600;
+          font-size: 12px;
+          transition: 0.3s;
+        }
+        .discord-popup-body a.join-btn:hover {
+          box-shadow: 0 0 6px rgba(88, 101, 242, 0.5);
+        }
+        .discord-popup-footer {
+          background: rgba(15, 23, 42, 0.8);
+          text-align: center;
+          padding: 6px;
+          font-size: 10px;
+          color: #94a3b8;
+        }
+        .discord-popup-footer a {
+          color: #94a3b8;
+          text-decoration: none;
+        }
+        @media (max-width: 480px) {
+          .discord-popup {
+            width: 85%;
+            right: 7%;
+          }
+        }
+      `}</style>
       <div
         ref={btnRef}
         className="discord-float"
